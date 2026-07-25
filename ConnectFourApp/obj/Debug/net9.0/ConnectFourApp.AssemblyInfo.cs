@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ConnectFourApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fd375c0e2ca577af16ede4628907015f2db1acf3")]
 [assembly: System.Reflection.AssemblyProductAttribute("ConnectFourApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ConnectFourApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

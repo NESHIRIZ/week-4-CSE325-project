@@ -78,3 +78,4 @@ C:\Users\Admin\Downloads\week 4 CSE325 project\ConnectFourApp\obj\Debug\net9.0\C
 C:\Users\Admin\Downloads\week 4 CSE325 project\ConnectFourApp\obj\Debug\net9.0\ConnectFourApp.genruntimeconfig.cache
 C:\Users\Admin\Downloads\week 4 CSE325 project\ConnectFourApp\obj\Debug\net9.0\ref\ConnectFourApp.dll
 C:\Users\Admin\Downloads\week 4 CSE325 project\ConnectFourApp\obj\Debug\net9.0\compressed\kmtyaqtugx-{0}-o6jyc3tjbt-o6jyc3tjbt.gz
+C:\Users\Admin\Downloads\week 4 CSE325 project\ConnectFourApp\obj\Debug\net9.0\ConnectFourApp.sourcelink.json
