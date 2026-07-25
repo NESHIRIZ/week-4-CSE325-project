@@ -1,0 +1,32 @@
+<div class="scoreboard-card">
+    <h3>Scoreboard</h3>
+
+    <div class="score-row">
+        <span class="score-pill red-pill"></span>
+        <span>Red Wins</span>
+        <strong>@RedWins</strong>
+    </div>
+
+    <div class="score-row">
+        <span class="score-pill yellow-pill"></span>
+        <span>Yellow Wins</span>
+        <strong>@YellowWins</strong>
+    </div>
+
+    <div class="score-row">
+        <span class="score-pill draw-pill"></span>
+        <span>Draws</span>
+        <strong>@Draws</strong>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public int RedWins { get; set; }
+
+    [Parameter]
+    public int YellowWins { get; set; }
+
+    [Parameter]
+    public int Draws { get; set; }
+}

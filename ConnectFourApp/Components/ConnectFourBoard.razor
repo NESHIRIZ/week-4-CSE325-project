@@ -1,0 +1,80 @@
+@using ConnectFourApp.Models
+
+<div class="board-wrapper">
+    <div class="column-buttons">
+        @for (var column = 0; column < Board.GetLength(0); column++)
+        {
+            var columnIndex = column;
+            <button type="button"
+                    class="drop-button"
+                    disabled="@(!CanDrop(columnIndex))"
+                    @onclick="() => HandleDrop(columnIndex)">
+                <span>↓</span>
+            </button>
+        }
+    </div>
+
+    <div class="board-grid">
+        @for (var row = 0; row < Board.GetLength(1); row++)
+        {
+            @for (var column = 0; column < Board.GetLength(0); column++)
+            {
+                var cell = Board[column, row];
+                var isWinning = WinningCells.Any(position => position.Col == column && position.Row == row);
+                var cellClass = cell.Player switch
+                {
+                    Player.Red => "cell red-cell",
+                    Player.Yellow => "cell yellow-cell",
+                    _ => "cell"
+                };
+
+                <div class="@(cellClass + (isWinning ? " winning" : string.Empty))">
+                    @if (cell.Player != Player.None)
+                    {
+                        <span class="piece @(cell.Player == Player.Red ? "red-piece" : "yellow-piece")"></span>
+                    }
+                </div>
+            }
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public Cell[,] Board { get; set; } = default!;
+
+    [Parameter]
+    public bool IsGameOver { get; set; }
+
+    [Parameter]
+    public IReadOnlyList<(int Col, int Row)> WinningCells { get; set; } = Array.Empty<(int Col, int Row)>();
+
+    [Parameter]
+    public EventCallback<int> OnDrop { get; set; }
+
+    private bool CanDrop(int column)
+    {
+        if (IsGameOver || column < 0 || column >= Board.GetLength(0))
+        {
+            return false;
+        }
+
+        for (var row = Board.GetLength(1) - 1; row >= 0; row--)
+        {
+            if (Board[column, row].Player == Player.None)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private async Task HandleDrop(int column)
+    {
+        if (CanDrop(column))
+        {
+            await OnDrop.InvokeAsync(column);
+        }
+    }
+}

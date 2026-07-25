@@ -1,0 +1,92 @@
+@page "/connectfour"
+@rendermode InteractiveServer
+@using ConnectFourApp.Components
+@using ConnectFourApp.Models
+@using ConnectFourApp.Services
+@inject GameService GameService
+@inject IJSRuntime JS
+
+<PageTitle>Connect Four</PageTitle>
+
+<div class="game-shell">
+    <div class="game-card">
+        <div class="game-header">
+            <div>
+                <div class="pill-badge">Two-player strategy • Live scoreboard</div>
+                <p class="eyebrow">Classic Strategy Game</p>
+                <h1>CONNECT FOUR</h1>
+                <p class="subtitle">Drop your pieces into the grid, connect four, and outsmart your opponent with elegant precision.</p>
+            </div>
+            <button class="restart-btn" @onclick="RestartGame">Restart Game</button>
+        </div>
+
+        <div class="game-body">
+            <div class="status-panel">
+                <div class="current-turn-card">
+                    <p class="label">Current Turn</p>
+                    <div class="turn-indicator">
+                        @if (GameService.Status == GameStatus.Draw)
+                        {
+                            <span class="turn-badge draw-badge">🤝 It's a Draw!</span>
+                        }
+                        else if (GameService.Status == GameStatus.Won)
+                        {
+                            <span class="turn-badge win-badge">🎉 @GetWinnerText()!</span>
+                        }
+                        else
+                        {
+                            <span class="@(GameService.CurrentPlayer == Player.Red ? "turn-badge red-badge" : "turn-badge yellow-badge")">
+                                @(GameService.CurrentPlayer == Player.Red ? "🔴 Red" : "🟡 Yellow")
+                            </span>
+                        }
+                    </div>
+                </div>
+
+                <ScoreBoard RedWins="GameService.RedWins"
+                            YellowWins="GameService.YellowWins"
+                            Draws="GameService.Draws" />
+            </div>
+
+            <div class="board-panel">
+                <ConnectFourBoard Board="GameService.Board"
+                                  IsGameOver="GameService.IsGameOver"
+                                  WinningCells="GameService.WinningCells"
+                                  OnDrop="HandleDrop" />
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private async Task HandleDrop(int column)
+    {
+        if (GameService.DropPiece(column))
+        {
+            if (GameService.Status == GameStatus.Won)
+            {
+                await JS.InvokeVoidAsync("playConnectFourSound", "win");
+            }
+            else
+            {
+                await JS.InvokeVoidAsync("playConnectFourSound", "drop");
+            }
+
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private void RestartGame()
+    {
+        GameService.RestartGame();
+    }
+
+    private string GetWinnerText()
+    {
+        return GameService.Winner switch
+        {
+            Player.Red => "Red Wins",
+            Player.Yellow => "Yellow Wins",
+            _ => "Game Over"
+        };
+    }
+}
